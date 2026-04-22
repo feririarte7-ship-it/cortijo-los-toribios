@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortijo Los Toribios — Aceite de Oliva Virgen Extra Ecológico · Picual de Montaña</title>
+  <meta name="description" content="Aceite de oliva virgen extra ecológico. Variedad Picual cultivada en sierra andaluza, certificación CAAE, Bio·Organic. Cortijo Los Toribios, España." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+/* ── RESET ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', sans-serif; font-weight: 300; background: #F5F0E8; color: #1A1A18; overflow-x: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; }
+
+/* ── TOKENS ─────────────────────────────────────── */
+:root {
+  --verde:    #3D5A3E;
+  --verde-dk: #2B3F2C;
+  --verde-lt: #5A7D5B;
+  --hueso:    #F5F0E8;
+  --hueso-2:  #EDE8DF;
+  --carbon:   #1A1A18;
+  --gris:     #6E6E6A;
+  --gris-lt:  #C4C0B7;
+  --arena:    #C9A84C;
+  --gap:      2px;
+}
+
+/* ── TIPO ─────────────────────────────────────── */
+.cg { font-family: 'Cormorant Garamond', serif; }
+
+/* ── NAV ─────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 5vw;
+  transition: background .3s, border-bottom .3s;
+}
+#nav.solid { background: rgba(245,240,232,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gris-lt); }
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400;
+  font-size: .9rem; letter-spacing: .22em; text-transform: uppercase;
+  color: #fff; transition: color .3s;
+}
+#nav.solid .nav-logo { color: var(--carbon); }
+
+.nav-menu { display: flex; list-style: none; gap: 2.8rem; }
+.nav-menu a { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); transition: color .25s; }
+#nav.solid .nav-menu a { color: var(--gris); }
+.nav-menu a:hover, #nav.solid .nav-menu a:hover { color: var(--verde); }
+
+.nav-btn {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.4); color: rgba(255,255,255,.85);
+  padding: .5rem 1.25rem; transition: all .25s;
+}
+#nav.solid .nav-btn { border-color: var(--gris-lt); color: var(--carbon); }
+.nav-btn:hover { background: var(--verde); border-color: var(--verde); color: #fff !important; }
+
+/* ── HERO ─────────────────────────────────────── */
+#hero {
+  position: relative; height: 100svh; min-height: 600px;
+  display: flex; align-items: flex-end;
+  padding: 0 5vw 8vh;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute; inset: 0;
+  background-image: url('https://images.pexels.com/photos/29749216/pexels-photo-29749216.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-size: cover; background-position: center 40%;
+}
+.hero-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(26,26,24,.65) 0%, rgba(26,26,24,.0) 18%),
+    linear-gradient(to bottom, rgba(26,26,24,.0) 40%, rgba(26,26,24,.75) 100%);
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+.hero-eyebrow {
+  font-size: .6rem; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--arena); margin-bottom: 1.8rem;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 200;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: .95; letter-spacing: -.02em;
+  color: #fff; margin-bottom: 2rem;
+}
+.hero-h1 em { font-style: italic; color: rgba(255,255,255,.55); }
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: 1.1rem; line-height: 1.7;
+  color: rgba(255,255,255,.6);
+  max-width: 440px; margin-bottom: 3rem;
+}
+
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-solid {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--arena); color: var(--carbon);
+  padding: .9rem 2.2rem; display: inline-block;
+  transition: background .25s;
+}
+.btn-solid:hover { background: #fff; }
+
+.btn-ghost {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.35); color: rgba(255,255,255,.7);
+  padding: .9rem 2.2rem; display: inline-block;
+  transition: all .25s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.7); color: #fff; }
+
+.hero-scroll {
+  position: absolute; right: 5vw; bottom: 3rem; z-index: 2;
+  writing-mode: vertical-rl;
+  font-size: .55rem; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(255,255,255,.3);
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-scroll::after { content: ''; width: 1px; height: 50px; background: rgba(255,255,255,.2); }
+
+/* ── STRIP ─────────────────────────────────────── */
+.strip {
+  background: var(--verde);
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 0 2.5rem;
+  padding: 1rem 5vw;
+}
+.strip span { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,240,232,.6); }
+.strip strong { color: rgba(245,240,232,.9); font-weight: 400; }
+.strip-sep { color: rgba(245,240,232,.2); font-size: .7rem; }
+
+/* ── INTRO ─────────────────────────────────────── */
+#intro {
+  padding: 11rem 5vw;
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 8rem;
+  align-items: start; background: var(--hueso);
+}
+
+.intro-stats { display: flex; flex-direction: column; gap: 0; }
+.intro-stat {
+  padding: 2.5rem 0; border-bottom: 1px solid var(--gris-lt);
+  display: flex; align-items: baseline; gap: 1rem;
+}
+.intro-stat:first-child { padding-top: 0; }
+.stat-n {
+  font-family: 'Cormorant Garamond', serif; font-weight: 200;
+  font-size: 3.5rem; color: var(--verde); line-height: 1; min-width: 90px;
+}
+.stat-lbl {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gris); line-height: 1.5;
+}
+
+.intro-right {}
+.intro-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--verde); display: block; margin-bottom: 2.5rem; }
+.intro-quote {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.4; color: var(--carbon);
+  margin-bottom: 2.5rem; border-left: 1px solid var(--verde-lt); padding-left: 2rem;
+}
+.intro-body {
+  font-size: .82rem; line-height: 1.9; color: var(--gris);
+  margin-bottom: 3rem; max-width: 500px;
+}
+.link-arrow {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--verde);
+  display: inline-flex; align-items: center; gap: .6rem; transition: gap .2s;
+}
+.link-arrow::after { content: '→'; }
+.link-arrow:hover { gap: 1.2rem; }
+
+/* ── PRODUCTOS ─────────────────────────────────── */
+#productos { background: var(--hueso-2); }
+
+.productos-head {
+  padding: 6rem 5vw 5rem;
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+}
+.phead-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--verde); display: block; margin-bottom: 1rem; }
+.phead-h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.1; color: var(--carbon);
+}
+.btn-outline-dk {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid var(--carbon); color: var(--carbon);
+  padding: .75rem 1.8rem; transition: all .25s;
+}
+.btn-outline-dk:hover { background: var(--carbon); color: var(--hueso); }
+
+/* Grid botellas */
+.prod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+
+.prod-card { position: relative; min-height: 680px; overflow: hidden; }
+
+/* Foto de fondo para cada tarjeta */
+.prod-photo {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transition: transform .6s ease;
+}
+.prod-card:hover .prod-photo { transform: scale(1.03); }
+
+/* Tarjeta VERDE — foto oscura de botella */
+.prod-verde .prod-photo {
+  background-image: url('https://images.pexels.com/photos/17556893/pexels-photo-17556893.jpeg?auto=compress&cs=tinysrgb&w=1200');
+}
+.prod-verde .prod-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(43,63,44,.95) 0%, rgba(43,63,44,.5) 50%, rgba(43,63,44,.1) 100%);
+}
+
+/* Tarjeta BLANCA — foto neutra */
+.prod-blanco .prod-photo {
+  background-image: url('https://images.pexels.com/photos/9814625/pexels-photo-9814625.jpeg?auto=compress&cs=tinysrgb&w=1200');
+}
+.prod-blanco .prod-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(237,232,223,.98) 0%, rgba(237,232,223,.6) 50%, rgba(237,232,223,.05) 100%);
+}
+
+.prod-content {
+  position: absolute; inset: 0; z-index: 2;
+  padding: 3.5rem; display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.prod-tag {
+  font-size: .55rem; letter-spacing: .28em; text-transform: uppercase;
+  border: 1px solid; padding: .3rem .7rem; align-self: flex-start; margin-bottom: 2rem;
+}
+.prod-verde .prod-tag { color: rgba(245,240,232,.5); border-color: rgba(245,240,232,.2); }
+.prod-blanco .prod-tag { color: var(--gris); border-color: var(--gris-lt); }
+
+.prod-name {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: 2.8rem; line-height: 1; margin-bottom: .5rem;
+}
+.prod-verde .prod-name { color: #fff; }
+.prod-blanco .prod-name { color: var(--carbon); }
+
+.prod-var {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: .95rem; margin-bottom: 1.8rem;
+}
+.prod-verde .prod-var { color: rgba(245,240,232,.45); }
+.prod-blanco .prod-var { color: var(--gris); }
+
+.prod-desc {
+  font-size: .78rem; line-height: 1.75; margin-bottom: 2.5rem; max-width: 320px;
+}
+.prod-verde .prod-desc { color: rgba(245,240,232,.55); }
+.prod-blanco .prod-desc { color: var(--gris); }
+
+.prod-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 1.5rem; border-top: 1px solid;
+}
+.prod-verde .prod-footer { border-color: rgba(245,240,232,.12); }
+.prod-blanco .prod-footer { border-color: var(--gris-lt); }
+
+.prod-precio {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.6rem;
+}
+.prod-verde .prod-precio { color: #fff; }
+.prod-blanco .prod-precio { color: var(--carbon); }
+
+.prod-precio-sub { font-size: .6rem; margin-top: .15rem; }
+.prod-verde .prod-precio-sub { color: rgba(245,240,232,.35); }
+.prod-blanco .prod-precio-sub { color: var(--gris); }
+
+.prod-cta {
+  font-size: .58rem; letter-spacing: .2em; text-transform: uppercase;
+  padding: .7rem 1.5rem; border: 1px solid; transition: all .25s; cursor: pointer;
+}
+.prod-verde .prod-cta { color: rgba(245,240,232,.7); border-color: rgba(245,240,232,.25); }
+.prod-verde .prod-cta:hover { background: #fff; color: var(--verde); border-color: #fff; }
+.prod-blanco .prod-cta { color: var(--verde); border-color: var(--verde); }
+.prod-blanco .prod-cta:hover { background: var(--verde); color: #fff; }
+
+/* ── TERROIR ────────────────────────────────────── */
+#terroir { position: relative; }
+
+.terroir-photo {
+  position: relative; height: 80vh; min-height: 500px; overflow: hidden;
+}
+.terroir-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+}
+.terroir-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26,26,24,.05) 0%,
+    rgba(26,26,24,.45) 100%
+  );
+}
+.terroir-photo-caption {
+  position: absolute; bottom: 3rem; left: 5vw; z-index: 2;
+  display: flex; gap: 3rem;
+}
+.tpc-item {}
+.tpc-n {
+  font-family: 'Cormorant Garamond', serif; font-weight: 200;
+  font-size: 3rem; color: #fff; line-height: 1;
+}
+.tpc-label {
+  font-size: .55rem; letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.45); margin-top: .3rem;
+}
+
+.terroir-content {
+  padding: 7rem 5vw;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8rem;
+  align-items: center; background: var(--hueso);
+}
+.tc-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--verde); display: block; margin-bottom: 2rem; }
+.tc-h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.15; color: var(--carbon);
+  margin-bottom: 2.5rem;
+}
+.tc-h2 em { font-style: italic; color: var(--verde); }
+.tc-body { font-size: .82rem; line-height: 1.9; color: var(--gris); margin-bottom: 3rem; }
+
+/* Foto detalle aceitunas */
+.terroir-detail {
+  position: relative; aspect-ratio: 4/5; overflow: hidden;
+}
+.terroir-detail img { width: 100%; height: 100%; object-fit: cover; }
+.terroir-detail-badge {
+  position: absolute; bottom: 2rem; right: 2rem;
+  background: rgba(245,240,232,.1); backdrop-filter: blur(10px);
+  border: 1px solid rgba(245,240,232,.2);
+  padding: 1.2rem 1.5rem;
+}
+.tdb-n {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: 2.4rem; color: var(--arena); line-height: 1;
+}
+.tdb-label {
+  font-size: .55rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(245,240,232,.45); margin-top: .3rem;
+}
+
+/* ── CERTIFICACIONES ─────────────────────────────── */
+#certs {
+  padding: 8rem 5vw; background: var(--carbon);
+}
+
+.certs-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: end; margin-bottom: 7rem;
+}
+.certs-h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2rem, 3.5vw, 3rem); color: var(--hueso); line-height: 1.15;
+}
+.certs-h2 em { font-style: italic; color: var(--arena); }
+.certs-intro { font-size: .82rem; line-height: 1.85; color: rgba(245,240,232,.45); max-width: 400px; }
+
+.certs-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  border-top: 1px solid rgba(245,240,232,.08);
+}
+.cert-item {
+  padding: 3rem 2rem 3rem 0;
+  border-right: 1px solid rgba(245,240,232,.06);
+}
+.cert-item:last-child { border-right: none; padding-right: 0; }
+.cert-item:not(:first-child) { padding-left: 2rem; }
+
+.cert-sym {
+  font-family: 'Cormorant Garamond', serif; font-weight: 200;
+  font-size: 2.8rem; color: var(--arena); line-height: 1; margin-bottom: 1.5rem;
+}
+.cert-name-label {
+  font-size: .58rem; letter-spacing: .28em; text-transform: uppercase;
+  color: rgba(245,240,232,.3); margin-bottom: .7rem;
+}
+.cert-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400;
+  color: var(--hueso); margin-bottom: .7rem; line-height: 1.3;
+}
+.cert-desc { font-size: .75rem; line-height: 1.7; color: rgba(245,240,232,.35); }
+
+/* ── GALERÍA SENSORIAL ─────────────────────────── */
+#galeria {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gap);
+  height: 60vh; min-height: 380px;
+}
+.gal-cell { overflow: hidden; position: relative; }
+.gal-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.gal-cell:hover img { transform: scale(1.05); }
+
+/* ── EXPORTACIÓN ─────────────────────────────────── */
+#export {
+  background: var(--verde);
+  padding: 9rem 5vw;
+  position: relative; overflow: hidden;
+}
+#export::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 100% 50%, rgba(245,240,232,.04) 0%, transparent 55%);
+}
+
+.export-grid {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 8rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.ex-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--arena); display: block; margin-bottom: 1.5rem; }
+.ex-h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem); line-height: 1.15; color: var(--hueso);
+  margin-bottom: 2rem;
+}
+.ex-body { font-size: .82rem; line-height: 1.85; color: rgba(245,240,232,.5); margin-bottom: 2.5rem; max-width: 500px; }
+
+.ex-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 3rem; }
+.pill {
+  font-size: .58rem; letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(245,240,232,.45); border: 1px solid rgba(245,240,232,.15);
+  padding: .3rem .8rem; transition: all .2s;
+}
+.pill:hover { color: rgba(245,240,232,.85); border-color: rgba(245,240,232,.4); }
+
+.ex-btns { display: flex; gap: 1rem; }
+.btn-bone {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--hueso); color: var(--carbon);
+  padding: .9rem 2rem; display: inline-block; transition: background .25s;
+}
+.btn-bone:hover { background: var(--arena); }
+.btn-ghost-lt {
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  border: 1px solid rgba(245,240,232,.25); color: rgba(245,240,232,.6);
+  padding: .9rem 2rem; display: inline-block; transition: all .25s;
+}
+.btn-ghost-lt:hover { border-color: rgba(245,240,232,.6); color: var(--hueso); }
+
+/* Cards de features exportación */
+.ex-features { display: flex; flex-direction: column; gap: var(--gap); }
+.ex-feat {
+  background: rgba(43,63,44,.6);
+  border: 1px solid rgba(245,240,232,.07);
+  padding: 2rem 2.2rem;
+  transition: border-color .25s;
+}
+.ex-feat:hover { border-color: rgba(245,240,232,.18); }
+.ef-lbl { font-size: .55rem; letter-spacing: .25em; text-transform: uppercase; color: var(--arena); margin-bottom: .6rem; }
+.ef-title { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 400; color: var(--hueso); margin-bottom: .4rem; }
+.ef-desc { font-size: .72rem; color: rgba(245,240,232,.35); line-height: 1.6; }
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  background: var(--verde-dk);
+  padding: 7rem 5vw 3.5rem;
+}
+
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+  padding-bottom: 5rem; margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(245,240,232,.07);
+}
+
+.f-brand-name {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400;
+  font-size: 1rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--hueso); display: block; margin-bottom: 1.2rem;
+}
+.f-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: .95rem; color: rgba(245,240,232,.3); line-height: 1.65;
+  max-width: 230px; margin-bottom: 2rem;
+}
+.f-badges { display: flex; flex-wrap: wrap; gap: .4rem; }
+.f-badge {
+  font-size: .5rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--arena); border: 1px solid rgba(201,168,76,.22); padding: .25rem .55rem;
+}
+
+.f-col-title { font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(245,240,232,.22); margin-bottom: 1.8rem; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: .85rem; }
+.f-links a {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300;
+  color: rgba(245,240,232,.4); transition: color .22s;
+}
+.f-links a:hover { color: rgba(245,240,232,.85); }
+
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.f-copy { font-size: .58rem; color: rgba(245,240,232,.15); letter-spacing: .05em; }
+.f-legal { display: flex; gap: 2rem; }
+.f-legal a { font-size: .58rem; color: rgba(245,240,232,.15); transition: color .22s; }
+.f-legal a:hover { color: rgba(245,240,232,.5); }
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  #intro { grid-template-columns: 1fr; gap: 4rem; padding: 7rem 5vw; }
+  .intro-stats { flex-direction: row; flex-wrap: wrap; }
+  .intro-stat { border-bottom: none; border-right: 1px solid var(--gris-lt); padding: 0 2rem 0 0; }
+  .intro-stat:last-child { border-right: none; }
+  .terroir-content { grid-template-columns: 1fr; gap: 4rem; }
+  .terroir-detail { aspect-ratio: 16/9; }
+  .certs-header { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4rem; }
+  .certs-row { grid-template-columns: 1fr 1fr; gap: 2rem; border-top: none; }
+  .cert-item { border-right: none !important; padding: 2rem 0 !important; border-bottom: 1px solid rgba(245,240,232,.06); }
+  .export-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  #galeria { grid-template-columns: 1fr 1fr; height: auto; }
+  #galeria .gal-cell { height: 40vw; min-height: 200px; }
+  #galeria .gal-cell:last-child { display: none; }
+}
+
+@media (max-width: 700px) {
+  #nav { padding: 1.2rem 4vw; }
+  .nav-menu { display: none; }
+  #hero { align-items: flex-end; }
+  .hero-h1 { font-size: clamp(2.6rem, 10vw, 3.5rem); }
+  .prod-grid { grid-template-columns: 1fr; }
+  .prod-card { min-height: 540px; }
+  .terroir-photo { height: 55vw; min-height: 280px; }
+  .terroir-photo-caption { flex-wrap: wrap; gap: 1.5rem; }
+  .certs-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  #galeria { grid-template-columns: 1fr; height: auto; }
+  #galeria .gal-cell { height: 60vw; display: block !important; }
+  .strip { flex-direction: column; gap: .4rem; text-align: center; }
+  .strip-sep { display: none; }
+}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Cortijo Los Toribios</a>
+  <ul class="nav-menu">
+    <li><a href="#intro">El aceite</a></li>
+    <li><a href="#productos">Tienda</a></li>
+    <li><a href="#terroir">Terroir</a></li>
+    <li><a href="#export">Exportación</a></li>
+  </ul>
+  <a href="#productos" class="nav-btn">Tienda</a>
+</nav>
+
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Cortijo Los Toribios &nbsp;·&nbsp; Picual de Montaña &nbsp;·&nbsp; CAAE &nbsp;·&nbsp; Bio·Organic</p>
+    <h1 class="hero-h1">Aceite de oliva<br><em>virgen extra</em><br>ecológico.</h1>
+    <p class="hero-sub">Cultivado en sierra andaluza. Cosecha temprana. Certificación CAAE y Bio·Organic. Directo del cortijo al mundo.</p>
+    <div class="hero-ctas">
+      <a href="#productos" class="btn-solid">Descubrir los aceites</a>
+      <a href="#terroir" class="btn-ghost">El origen</a>
+    </div>
+  </div>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+
+<!-- STRIP -->
+<div class="strip">
+  <span><strong>Cosecha 2025–2026</strong> disponible ahora</span>
+  <span class="strip-sep">·</span>
+  <span>Envío a España y Europa · <strong>Gratis desde 90€</strong></span>
+  <span class="strip-sep">·</span>
+  <span>Certificado <strong>CAAE · Bio·Organic · EU Organic</strong></span>
+</div>
+
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-stats">
+    <div class="intro-stat">
+      <span class="stat-n">+600</span>
+      <span class="stat-lbl">metros de<br>altitud media</span>
+    </div>
+    <div class="intro-stat">
+      <span class="stat-n">100%</span>
+      <span class="stat-lbl">variedad<br>Picual</span>
+    </div>
+    <div class="intro-stat">
+      <span class="stat-n">&lt;0.2°</span>
+      <span class="stat-lbl">acidez<br>máxima</span>
+    </div>
+    <div class="intro-stat" style="border-bottom:none">
+      <span class="stat-n">Oct.</span>
+      <span class="stat-lbl">inicio de<br>cosecha temprana</span>
+    </div>
+  </div>
+
+  <div class="intro-right">
+    <span class="intro-label">Cortijo Los Toribios</span>
+    <blockquote class="intro-quote">
+      "En la sierra andaluza, el frío de la noche construye lo que el sol del día no puede solo. Cortijo Los Toribios es ese equilibrio."
+    </blockquote>
+    <p class="intro-body">
+      Cortijo Los Toribios produce aceite de oliva virgen extra ecológico de variedad Picual en olivares de montaña, a más de 600 metros sobre el nivel del mar. La altitud, las noches frías y el manejo totalmente ecológico de la finca dan como resultado un aceite con una complejidad aromática fuera de lo habitual. Sin herbicidas, sin pesticidas, sin concesiones de ningún tipo.
+    </p>
+    <a href="#terroir" class="link-arrow">Conocer el terroir</a>
+  </div>
+</section>
+
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="productos-head">
+    <div>
+      <span class="phead-label">Los aceites</span>
+      <h2 class="phead-h2 cg">Dos expresiones.<br>Un solo origen.</h2>
+    </div>
+    <a href="#" class="btn-outline-dk">Ver toda la gama</a>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- VERDE — cosecha temprana -->
+    <div class="prod-card prod-verde">
+      <div class="prod-photo"></div>
+      <div class="prod-content">
+        <span class="prod-tag">Edición Verde · Cosecha Temprana</span>
+        <h3 class="prod-name cg">Cortijo Los Toribios<br>Reserva</h3>
+        <p class="prod-var">Picual de Montaña — CAAE Ecológico</p>
+        <p class="prod-desc">Las primeras aceitunas de la temporada, recogidas cuando el índice de madurez es mínimo. Verde intenso, herbáceo, con el picante al final que distingue al Picual de altura. Para el que sabe lo que busca.</p>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-precio cg">27€ <span style="font-size:.85rem">/ 500ml</span></div>
+            <div class="prod-precio-sub">También en 250ml · 5L</div>
+          </div>
+          <a href="#" class="prod-cta">Añadir al carrito</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLANCO — cosecha clásica -->
+    <div class="prod-card prod-blanco">
+      <div class="prod-photo"></div>
+      <div class="prod-content">
+        <span class="prod-tag">Edición Blanca · Cosecha Clásica</span>
+        <h3 class="prod-name cg">Cortijo Los Toribios<br>Origen</h3>
+        <p class="prod-var">Picual de Montaña — Bio·Organic</p>
+        <p class="prod-desc">Maduración media, más equilibrado y redondo. Notas de almendra, tomate fresco y hierba. El aceite para la mesa de cada día sin pagar el precio de la rareza. Ecológico de verdad.</p>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-precio cg">19€ <span style="font-size:.85rem">/ 500ml</span></div>
+            <div class="prod-precio-sub">También en 250ml · 5L · Garrafa</div>
+          </div>
+          <a href="#" class="prod-cta">Añadir al carrito</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TERROIR -->
+<section id="terroir">
+
+  <!-- Foto panorámica con datos encima -->
+  <div class="terroir-photo">
+    <img
+      src="https://images.pexels.com/photos/34354135/pexels-photo-34354135.jpeg?auto=compress&cs=tinysrgb&w=1920"
+      alt="Olivares en sierra andaluza con vistas a la montaña"
+      loading="lazy"
+    />
+    <div class="terroir-photo-caption">
+      <div class="tpc-item">
+        <div class="tpc-n">+600m</div>
+        <div class="tpc-label">Altitud sobre el mar</div>
+      </div>
+      <div class="tpc-item">
+        <div class="tpc-n">Sierra</div>
+        <div class="tpc-label">Origen Andalucía</div>
+      </div>
+      <div class="tpc-item">
+        <div class="tpc-n">CAAE</div>
+        <div class="tpc-label">Certificación ecológica</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido y detalle -->
+  <div class="terroir-content">
+    <div>
+      <span class="tc-label">El lugar</span>
+      <h2 class="tc-h2 cg">Una montaña.<br><em>Un solo olivo.</em><br>Una sola cosecha.</h2>
+      <p class="tc-body">
+        Cortijo Los Toribios está enclavado en la sierra andaluza, a más de 600 metros sobre el nivel del mar. Las condiciones son exigentes: veranos secos, inviernos honestos, suelos pobres que obligan al olivo a trabajar para sobrevivir. Ese esfuerzo es el que va al aceite.
+        <br><br>
+        La variedad Picual, que en el llano puede resultar agresiva, aquí se templa. Las noches frías alargan la maduración y construyen un perfil aromático de una complejidad poco común en el segmento ecológico español. Cultivamos sin herbicidas ni pesticidas desde antes de que fuera tendencia.
+      </p>
+      <a href="#" class="link-arrow">Visitar el cortijo</a>
+    </div>
+
+    <div class="terroir-detail">
+      <img
+        src="https://images.pexels.com/photos/34169529/pexels-photo-34169529.jpeg?auto=compress&cs=tinysrgb&w=900"
+        alt="Aceitunas verdes y negras en rama — cosecha temprana Cortijo Los Toribios"
+        loading="lazy"
+      />
+      <div class="terroir-detail-badge">
+        <div class="tdb-n">Picual</div>
+        <div class="tdb-label">Variedad monovarietal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALERÍA SENSORIAL -->
+<div id="galeria" aria-label="Galería sensorial Cortijo Los Toribios">
+  <div class="gal-cell">
+    <img src="https://images.pexels.com/photos/1441120/pexels-photo-1441120.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Aceitunas en aceite de oliva — Cortijo Los Toribios" loading="lazy" />
+  </div>
+  <div class="gal-cell">
+    <img src="https://images.pexels.com/photos/31667163/pexels-photo-31667163.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Cosecha de aceitunas a mano" loading="lazy" />
+  </div>
+  <div class="gal-cell">
+    <img src="https://images.pexels.com/photos/14820558/pexels-photo-14820558.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Olivar en sierra con montaña al fondo" loading="lazy" />
+  </div>
+</div>
+
+
+<!-- CERTIFICACIONES -->
+<section id="certs">
+  <div class="certs-header">
+    <h2 class="certs-h2 cg">Lo que certifica<br><em>lo que no se ve.</em></h2>
+    <p class="certs-intro">
+      Cada certificación que llevamos en la etiqueta de Cortijo Los Toribios es el resultado de un proceso de verificación externo sobre campo, almazara y producto final. No son adornos — son el argumento de por qué este aceite es lo que dice ser.
+    </p>
+  </div>
+
+  <div class="certs-row">
+    <div class="cert-item">
+      <div class="cert-sym">☽</div>
+      <div class="cert-name-label">CAAE</div>
+      <h4 class="cert-title">Comité Andaluz de Agricultura Ecológica</h4>
+      <p class="cert-desc">Verificación en campo y almazara. Control de toda la cadena desde el suelo hasta el embotellado en origen.</p>
+    </div>
+    <div class="cert-item">
+      <div class="cert-sym">✦</div>
+      <div class="cert-name-label">Bio·Organic</div>
+      <h4 class="cert-title">EU Organic — Reg. 2018/848</h4>
+      <p class="cert-desc">Certificación europea de agricultura ecológica. Exportación habilitada a todos los mercados de la UE sin restricciones.</p>
+    </div>
+    <div class="cert-item">
+      <div class="cert-sym">◉</div>
+      <div class="cert-name-label">Ecológico ES</div>
+      <h4 class="cert-title">Sin herbicidas ni pesticidas</h4>
+      <p class="cert-desc">Producción completamente libre de tratamientos químicos. Trazabilidad completa de origen a botella, lote a lote.</p>
+    </div>
+    <div class="cert-item">
+      <div class="cert-sym">▽</div>
+      <div class="cert-name-label">Virgen Extra</div>
+      <h4 class="cert-title">Primera extracción · Acidez &lt;0.2°</h4>
+      <p class="cert-desc">Extracción en frío por debajo de 27°C. Sin refino, sin mezclas, sin adición de nada. Solo el aceite de esta cosecha.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPORTACIÓN -->
+<section id="export">
+  <div class="export-grid">
+    <div>
+      <span class="ex-label">Distribución internacional</span>
+      <h2 class="ex-h2 cg">El Picual de Montaña de Cortijo Los Toribios viaja a donde lo valoran.</h2>
+      <p class="ex-body">
+        Trabajamos con importadores, distribuidores gourmet y restaurantes en Europa y América. Disponemos de certificación CAAE y EU Organic válidas para cualquier mercado internacional. Precios de productor, mínimos razonables, trazabilidad completa en cada envío.
+      </p>
+      <div class="ex-pills">
+        <span class="pill">Francia</span>
+        <span class="pill">Alemania</span>
+        <span class="pill">Reino Unido</span>
+        <span class="pill">Estados Unidos</span>
+        <span class="pill">Países Bajos</span>
+        <span class="pill">Escandinavia</span>
+        <span class="pill">Japón</span>
+        <span class="pill">+ consultar</span>
+      </div>
+      <div class="ex-btns">
+        <a href="mailto:export@cortijolostoribi os.com" class="btn-bone">Contactar exportación</a>
+        <a href="#" class="btn-ghost-lt">Ficha técnica PDF</a>
+      </div>
+    </div>
+
+    <div class="ex-features">
+      <div class="ex-feat">
+        <div class="ef-lbl">Certificaciones</div>
+        <div class="ef-title">CAAE · EU Organic (2018/848)</div>
+        <div class="ef-desc">Documentación completa para importación en UE, EE.UU. y Reino Unido.</div>
+      </div>
+      <div class="ex-feat">
+        <div class="ef-lbl">Formatos disponibles</div>
+        <div class="ef-title">250ml · 500ml · 5L · Granel</div>
+        <div class="ef-desc">Etiquetado personalizable por mercado. Pedido mínimo por palé.</div>
+      </div>
+      <div class="ex-feat">
+        <div class="ef-lbl">Cosecha disponible</div>
+        <div class="ef-title">Reserva 2025–26 · Origen 2025–26</div>
+        <div class="ef-desc">Análisis físico-químicos y organolépticos disponibles bajo solicitud.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <span class="f-brand-name">Cortijo Los Toribios</span>
+      <p class="f-tagline">"Aceite de oliva virgen extra ecológico. Picual de Montaña. Hecho con tiempo y sin concesiones."</p>
+      <div class="f-badges">
+        <span class="f-badge">CAAE</span>
+        <span class="f-badge">Bio·Organic</span>
+        <span class="f-badge">EU Organic</span>
+        <span class="f-badge">Virgen Extra</span>
+      </div>
+    </div>
+    <div>
+      <h5 class="f-col-title">El aceite</h5>
+      <ul class="f-links">
+        <li><a href="#terroir">El terroir</a></li>
+        <li><a href="#">El cortijo</a></li>
+        <li><a href="#certs">Certificaciones</a></li>
+        <li><a href="#">El proceso</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="f-col-title">Tienda</h5>
+      <ul class="f-links">
+        <li><a href="#productos">Reserva (verde)</a></li>
+        <li><a href="#productos">Origen (blanco)</a></li>
+        <li><a href="#">Packs regalo</a></li>
+        <li><a href="#">Canal B2B</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="f-col-title">Contacto</h5>
+      <ul class="f-links">
+        <li><a href="mailto:info@cortijolostoribi os.com">Escribir email</a></li>
+        <li><a href="#export">Exportación</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2026 Cortijo Los Toribios. Todos los derechos reservados.</span>
+    <div class="f-legal">
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 60);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
